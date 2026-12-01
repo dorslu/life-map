@@ -134,15 +134,18 @@ function persist(){
 /* ---- map ---- */
 const map=L.map('map',{minZoom:3,maxZoom:18}).setView([37.7749,-122.4194],12);
 const ATTR='© OpenStreetMap contributors © CARTO';
-const BASE='https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png';
+// Free key from https://carto.com/basemaps/apikey . Restrict it to your github.io address in the CARTO dashboard.
+const CARTO_KEY='PASTE_YOUR_KEY_HERE';
+const KEYQ='?key='+encodeURIComponent(CARTO_KEY);
+const BASE='https://basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png'+KEYQ;
 let base=null,lab=null;
 function setPixel(n){
   if(base)map.removeLayer(base);
-  base=L.tileLayer(BASE,{subdomains:'abcd',tileSize:256*n,zoomOffset:-Math.log2(n),attribution:ATTR,maxZoom:18}).addTo(map);
+  base=L.tileLayer(BASE,{tileSize:256*n,zoomOffset:-Math.log2(n),attribution:ATTR,maxZoom:18}).addTo(map);
   base.bringToBack();
 }
 map.createPane('labels').style.zIndex=450;map.getPane('labels').style.pointerEvents='none';
-lab=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}.png',{subdomains:'abcd',pane:'labels',maxZoom:18}).addTo(map);
+lab=L.tileLayer('https://basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}.png'+KEYQ,{pane:'labels',maxZoom:18}).addTo(map);
 setPixel(4);
 $('px').onchange=e=>setPixel(+e.target.value);
 $('bLab').onclick=()=>{const on=map.hasLayer(lab);on?map.removeLayer(lab):lab.addTo(map);$('bLab').classList.toggle('on',!on)};
