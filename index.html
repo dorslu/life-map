@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Pixel Map</title>
+<title>Dorothy in San Francisco</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--sky:#4fb3f5;--ink:#0b2a4a;--red:#c0362c;--card:#fff;--soft:#4f6f8f;--line:#a8d2f0}
+:root{--sky:#4fb3f5;--ink:#0b2a4a;--red:#c0362c;--card:#fff;--soft:#4f6f8f;--line:#a8d2f0;--purple:#7b3fe4;--purple-d:#4b1d9c;--lav:#e1d4ff}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--sky);color:var(--ink);font:15px/1.5 "Work Sans",system-ui,sans-serif}
-#sky{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none;background:linear-gradient(#3fa4ee 0 30%,#52b3f5 30% 62%,#74c5f9 62% 86%,#9bd6fb 86%)}
+#sky{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none;background:linear-gradient(#3fa4ee 0 30%,#52b3f5 30% 62%,#74c5f9 62% 84%,#9bd6fb 84% 93%,#c8b8fb 93%)}
 .cloud{position:absolute;left:0;top:var(--y);width:var(--w);height:auto;shape-rendering:crispEdges;animation:drift var(--d) steps(90) infinite;animation-delay:var(--l)}
 @keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(115vw)}}
 @keyframes bob{50%{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.cloud,.pn{animation:none!important}}
 header,.stage{position:relative;z-index:1}
 header{padding:clamp(14px,3vw,26px) max(3vw,14px) 8px}
-h1{font:400 clamp(18px,3.6vw,30px)/1.5 "Press Start 2P",monospace;color:#fff;text-shadow:4px 4px 0 var(--ink);margin:0}
+h1{font:400 clamp(18px,3.6vw,30px)/1.5 "Press Start 2P",monospace;color:#fff;text-shadow:3px 3px 0 var(--red),6px 6px 0 var(--purple-d);margin:0}
 h2{font:400 12px/1.5 "Press Start 2P",monospace;margin:0 0 10px}
 .sub{margin:6px 0 0;font-weight:600;max-width:70ch}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:6px max(3vw,14px) 26px;align-items:start}
@@ -54,11 +54,20 @@ textarea{min-height:80px;resize:vertical}
 .pn::after{content:"";position:absolute;left:6px;bottom:-14px;border:6px solid transparent;border-top:8px solid var(--ink)}
 .pn.w{background:#fff;color:var(--ink);border-style:dashed}
 .pn.sel{outline:4px solid #ffd84d}
+.box{border-top:10px solid var(--purple)}
+h2,summary{color:var(--purple-d)}
+#q{box-shadow:5px 5px 0 var(--purple-d)}
+.mapbox{box-shadow:6px 6px 0 var(--purple-d)}
+.filters .btn.on{background:var(--purple)}
+.chip{background:var(--lav)}
+.pn.w{background:var(--purple);color:#fff}
+.dot.w{background:var(--purple);border-style:solid}
+.sg:hover,.sg.on{background:var(--lav)}
 @media (max-width:860px){.stage{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cld" viewBox="0 0 11 5"><path fill="#fff" d="M4 0h3v1H4zM2 1h7v1H2zM1 2h9v1H1zM0 3h11v1H0z"/><path fill="#cfe7fa" d="M0 4h11v1H0z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cld" viewBox="0 0 11 5"><path fill="#fff" d="M4 0h3v1H4zM2 1h7v1H2zM1 2h9v1H1zM0 3h11v1H0z"/><path fill="#d9ccff" d="M0 4h11v1H0z"/></symbol></svg>
 <div id="sky" aria-hidden="true">
 <svg class="cloud" viewBox="0 0 11 5" style="--y:5vh;--w:240px;--d:150s;--l:-20s"><use href="#cld"/></svg>
 <svg class="cloud" viewBox="0 0 11 5" style="--y:24vh;--w:150px;--d:110s;--l:-75s"><use href="#cld"/></svg>
@@ -67,8 +76,8 @@ textarea{min-height:80px;resize:vertical}
 <svg class="cloud" viewBox="0 0 11 5" style="--y:82vh;--w:260px;--d:170s;--l:-95s"><use href="#cld"/></svg>
 </div>
 <header>
-  <h1>My Pixel Map</h1>
-  <p class="sub">Search any restaurant, café, park or landmark and your pin drops in the right spot. Save the places you’ve been, and park the rest on your wish list.</p>
+  <h1>Dorothy in San Francisco!</h1>
+  <p class="sub">Life lived in restaurants, cafes, parks, and my favorite places</p>
 </header>
 <div class="stage">
   <main>
@@ -97,6 +106,7 @@ textarea{min-height:80px;resize:vertical}
   </aside>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="config.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -134,8 +144,7 @@ function persist(){
 /* ---- map ---- */
 const map=L.map('map',{minZoom:3,maxZoom:18}).setView([37.7749,-122.4194],12);
 const ATTR='© OpenStreetMap contributors © CARTO';
-// Free key from https://carto.com/basemaps/apikey . Restrict it to your github.io address in the CARTO dashboard.
-const CARTO_KEY='cb1_5iys_1_af5b744580ab46216fb99418';
+const CARTO_KEY=window.PIXELMAP_KEY||'';
 const KEYQ='?key='+encodeURIComponent(CARTO_KEY);
 const BASE='https://basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png'+KEYQ;
 let base=null,lab=null;
